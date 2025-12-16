@@ -7,9 +7,15 @@
     require_once __DIR__ . '/../functions/dbcon.php';
 
     $gallery_books = [];
-    $sql = "SELECT ISBN, Title, Author, Date_published, MIN(book_cover) AS book_cover
-            FROM books
-            GROUP BY ISBN, Title, Author, Date_published";
+    $sql = "SELECT b.isbn,
+               b.title,
+               GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ', ') AS authors,
+               b.date_published,
+               b.book_cover
+        FROM books b
+        LEFT JOIN book_authors ba ON ba.book_id = b.book_id
+        LEFT JOIN authors a ON a.author_id = ba.author_id
+        GROUP BY b.book_id, b.isbn, b.title, b.date_published, b.book_cover";
     $result = mysqli_query($con, $sql);
     if ($result && mysqli_num_rows($result) > 0) {
         while ($row = mysqli_fetch_assoc($result)) {
@@ -227,10 +233,10 @@
                     <div class="card h-100 shadow-sm book-gallery-card" style="cursor:pointer;" 
                         data-bs-toggle="modal"
                         data-bs-target="#bookGalleryModal"
-                        data-title="<?= htmlspecialchars($book['Title']) ?>"
-                        data-author="<?= htmlspecialchars($book['Author']) ?>"
-                        data-isbn="<?= htmlspecialchars($book['ISBN']) ?>"
-                        data-date="<?= htmlspecialchars($book['Date_published']) ?>"
+                        data-title="<?= htmlspecialchars($book['title']) ?>"
+                        data-author="<?= htmlspecialchars($book['authors']) ?>"
+                        data-isbn="<?= htmlspecialchars($book['isbn']) ?>"
+                        data-date="<?= htmlspecialchars($book['date_published']) ?>"
                         data-cover="<?= htmlspecialchars($book['book_cover']) ?>"
                     >
                         <?php if (!empty($book['book_cover'])): ?>

@@ -111,7 +111,7 @@ CREATE TABLE `users` (
   `password` varchar(150) NOT NULL,
   `ver_code` int(150) NOT NULL,
   `status` tinyint(1) NOT NULL,
-  `acc_creation` date NOT NULL DEFAULT current_timestamp(),
+  `acc_creation` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `type` tinyint(4) NOT NULL,
   `id_no` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
